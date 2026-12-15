@@ -14,10 +14,10 @@ An admin-first, prompt-ready, and MCP-connected E-Commerce Inventory Management 
 ---
 
 ## Live Deployed Links
-> Replace with your hosted URLs (e.g., Render / Railway / Fly.io) before submitting the form:
-- **Admin Web App:** `http://127.0.0.1:5000/` *(local)* / `<LIVE_ADMIN_URL>`
-- **Agentic JSON Base URL:** `http://127.0.0.1:5000/api/agent/v1` *(discovery: `/.well-known/agent-catalog.json`)*
-- **MCP Server HTTP Endpoint:** `http://127.0.0.1:8001/mcp` *(or `/api/setup/mcp-rpc` on single-port hosts)*
+- **Admin Web App:** https://blackberrys-ops-console.onrender.com/ *(local: `http://127.0.0.1:5000/`)*
+- **Agentic Discovery Manifest:** https://blackberrys-ops-console.onrender.com/.well-known/agent-catalog.json
+- **Agentic JSON Base URL:** https://blackberrys-ops-console.onrender.com/api/agent/v1
+- **MCP Server HTTP JSON-RPC Endpoint:** https://blackberrys-ops-console.onrender.com/api/setup/mcp-rpc *(standalone local: `http://127.0.0.1:8001/mcp`)*
 
 ---
 
