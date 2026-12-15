@@ -1,0 +1,3 @@
+﻿order_ref,sku,quantity,unit_price,total_amount,channel,warehouse,quarter,sold_at
+ORD-BB-4901,BB-BLZ-042,4,12990,51960,D2C Web,Gurugram Hub,Q4,2026-12-10T10:30:00Z
+ORD-BB-4902,BB-SHT-205,10,2990,29900,D2C App,Bengaluru DC,Q4,2026-12-11T14:15:00Z

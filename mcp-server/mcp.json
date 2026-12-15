@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "blackberrys-ops-stdio": {
+      "command": "python",
+      "args": ["mcp-server/server.py", "--transport", "stdio"],
+      "env": {
+        "BACKEND_BASE_URL": "http://127.0.0.1:5000",
+        "MCP_AGENT_ID": "agent-ops-admin",
+        "MCP_AGENT_API_KEY": "bb_agent_admin_key_2026"
+      }
+    },
+    "blackberrys-ops-http": {
+      "url": "http://127.0.0.1:8001/mcp",
+      "headers": {
+        "X-Agent-ID": "agent-ops-admin",
+        "X-Agent-API-Key": "bb_agent_admin_key_2026"
+      }
+    }
+  }
+}

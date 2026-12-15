@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blackberrys Ops Console — Agentic E-Commerce Admin</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <!-- ==================== DEDICATED SIGN-IN SCREEN ==================== -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Blackberrys Ops Console</h1>
+          <p>Agentic E-Commerce Admin &amp; Inventory System</p>
+        </div>
+      </div>
+
+      <!-- Separate Login Type Tabs: Human Staff vs AI Agent -->
+      <div class="auth-mode-tabs">
+        <button type="button" class="auth-mode-btn active" data-auth-mode="human">Human Staff Sign In</button>
+        <button type="button" class="auth-mode-btn" data-auth-mode="agent">AI Agent Sign In</button>
+      </div>
+
+      <!-- Human Login Form -->
+      <div id="humanAuthPane" class="auth-pane active">
+        <form id="loginForm" class="stacked-form">
+          <label>
+            <span>Staff Email</span>
+            <input type="email" id="loginEmail" placeholder="Enter your role email..." required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" id="loginPassword" placeholder="Enter password..." required />
+          </label>
+          <div id="humanAuthError" class="auth-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full">Sign In to Console</button>
+        </form>
+
+        <div class="auth-helper-box">
+          <div class="auth-helper-title">Separate Role Credentials (Click to Autofill)</div>
+          <div class="demo-role-cards">
+            <button type="button" class="demo-role-card" data-fill-email="admin@blackberrys.com" data-fill-pass="Admin@123">
+              <strong>Admin</strong>
+              <span>admin@blackberrys.com</span>
+              <small>Full CRUD + Delete</small>
+            </button>
+            <button type="button" class="demo-role-card" data-fill-email="manager@blackberrys.com" data-fill-pass="Manager@123">
+              <strong>Inventory Manager</strong>
+              <span>manager@blackberrys.com</span>
+              <small>CRUD + Excel (No Del)</small>
+            </button>
+            <button type="button" class="demo-role-card" data-fill-email="analyst@blackberrys.com" data-fill-pass="Analyst@123">
+              <strong>Analyst</strong>
+              <span>analyst@blackberrys.com</span>
+              <small>Read-Only + Dashboards</small>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Agent Login Form -->
+      <div id="agentAuthPane" class="auth-pane">
+        <form id="agentScreenLoginForm" class="stacked-form">
+          <label>
+            <span>Agent ID</span>
+            <input type="text" id="agentLoginId" placeholder="e.g. agent-ops-admin" required />
+          </label>
+          <label>
+            <span>Agent API Key</span>
+            <input type="password" id="agentLoginKey" placeholder="Enter agent API key..." required />
+          </label>
+          <div id="agentAuthError" class="auth-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full">Authenticate AI Agent</button>
+        </form>
+
+        <div class="auth-helper-box">
+          <div class="auth-helper-title">Agent Accounts (Click to Autofill)</div>
+          <div class="demo-role-cards">
+            <button type="button" class="demo-role-card" data-fill-agent-id="agent-ops-admin" data-fill-agent-key="bb_agent_admin_key_2026">
+              <strong>Agent Admin</strong>
+              <span>agent-ops-admin</span>
+              <small>Full Agentic + MCP</small>
+            </button>
+            <button type="button" class="demo-role-card" data-fill-agent-id="agent-restock-bot" data-fill-agent-key="bb_agent_operator_key_2026">
+              <strong>Agent Operator</strong>
+              <span>agent-restock-bot</span>
+              <small>Update Only (No Del)</small>
+            </button>
+            <button type="button" class="demo-role-card" data-fill-agent-id="agent-bi-reader" data-fill-agent-key="bb_agent_reader_key_2026">
+              <strong>Agent Reader</strong>
+              <span>agent-bi-reader</span>
+              <small>Read-Only JSON</small>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN APP SHELL (SHOWN AFTER SIGN-IN) ==================== -->
+  <div id="appShell" class="hidden">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+          </div>
+          <div class="brand-title">
+            <strong>Blackberrys</strong>
+            <span>Ops Console</span>
+          </div>
+          <nav class="main-nav" aria-label="Primary Navigation">
+            <button class="nav-tab active" data-tab="inventory">Inventory</button>
+            <button class="nav-tab" data-tab="dashboards">Prompt Dashboards</button>
+            <button class="nav-tab" data-tab="agentic">Agentic JSON &amp; Auth</button>
+            <button class="nav-tab" data-tab="mcp">MCP &amp; Setup</button>
+          </nav>
+        </div>
+
+        <div class="topbar-right">
+          <span class="status-pill status-pill-green" id="mcpStatusPill">
+            <span class="dot"></span>
+            MCP Connected
+          </span>
+          <div class="user-session-badge">
+            <span class="role-shield">🛡</span>
+            <span id="roleBadgeText">Signed In</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="container">
+
+      <!-- ==================== TAB 1: INVENTORY ==================== -->
+      <section id="tab-inventory" class="tab-panel active">
+        <div class="card command-card">
+          <div class="command-header">
+            <div class="command-title">
+              <span class="sparkle">✦</span>
+              <h2>Prompt-to-DB Command Center</h2>
+            </div>
+            <span class="rbac-chip" id="rbacCapabilitiesChip">RBAC: CRUD + Excel + Prompt + Agentic</span>
+          </div>
+
+          <form id="promptForm" class="prompt-input-row">
+            <div class="prompt-input-wrap">
+              <span class="prompt-icon">⌘</span>
+              <input
+                type="text"
+                id="promptInput"
+                placeholder="Try 'Restock BB-BLZ-042 by 40', 'Show low stock < 15', 'Add SKU BB-SHT-109', or 'Export Q4 CSV'"
+                autocomplete="off"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary" id="runPromptBtn">
+              <span>▶</span> Run prompt
+            </button>
+          </form>
+
+          <div class="quick-prompts-row">
+            <span class="quick-label">Quick prompts:</span>
+            <button type="button" class="quick-chip" data-prompt="Show low stock < 15">Show low stock &lt; 15</button>
+            <button type="button" class="quick-chip" data-prompt="Restock BB-BLZ-042 by 40">Restock BB-BLZ-042 by 40</button>
+            <button type="button" class="quick-chip" data-prompt="Add SKU BB-SHT-109">Add SKU BB-SHT-109</button>
+            <button type="button" class="quick-chip" data-prompt="Export Q4 CSV">Export Q4 CSV</button>
+            <button type="button" class="quick-chip" data-prompt="Reset view">Reset view</button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">ACTIVE CATALOG SKUS</span>
+              <span class="kpi-icon kpi-icon-blue">⛁</span>
+            </div>
+            <div class="kpi-bottom">
+              <span class="kpi-value" id="kpiActiveSkus">—</span>
+              <span class="kpi-sub">Blackberrys D2C</span>
+            </div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">LOW &amp; OUT OF STOCK</span>
+              <span class="kpi-icon kpi-icon-amber">△</span>
+            </div>
+            <div class="kpi-bottom">
+              <span class="kpi-value" id="kpiLowStock">—</span>
+              <span class="kpi-sub kpi-sub-amber">Threshold &lt; 15 units</span>
+            </div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">WAREHOUSE STOCK VALUE</span>
+              <span class="kpi-icon kpi-icon-green">◈</span>
+            </div>
+            <div class="kpi-bottom">
+              <span class="kpi-value" id="kpiStockValue">₹0</span>
+              <span class="kpi-sub kpi-sub-green">JSON synced</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inventory Workspace Card -->
+        <div class="card workspace-card">
+          <div class="workspace-toolbar">
+            <div class="subtab-group">
+              <button type="button" class="subtab-btn active" data-subtab="table">
+                <span>☷</span> Inventory Table
+              </button>
+              <button type="button" class="subtab-btn" data-subtab="prompt-output">
+                <span>✦</span> Prompt Output
+              </button>
+              <button type="button" class="subtab-btn" data-subtab="live-json">
+                <span>&lt;/&gt;</span> Live Agentic JSON
+              </button>
+            </div>
+
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-outline" id="uploadExcelBtn">
+                <span>↑</span> Upload Excel
+              </button>
+              <button type="button" class="btn btn-outline" id="exportCsvBtn">
+                <span>↓</span> Export CSV
+              </button>
+              <button type="button" class="btn btn-outline" id="exportXlsxBtn" title="Download Excel (.xlsx)">
+                <span>↓</span> XLSX
+              </button>
+              <button type="button" class="btn btn-primary" id="addSkuBtn">
+                <span>+</span> Add SKU
+              </button>
+            </div>
+          </div>
+
+          <!-- Subtab 1: Table -->
+          <div id="subtab-table" class="subtab-panel active">
+            <div class="filter-bar">
+              <div class="search-input-wrap">
+                <span class="search-icon">⌕</span>
+                <input type="text" id="searchInput" placeholder="Filter by SKU, product name, or warehouse..." />
+              </div>
+              <div class="filter-selects">
+                <select id="categoryFilter" aria-label="Filter by category">
+                  <option value="All">All Categories</option>
+                </select>
+                <select id="statusFilter" aria-label="Filter by stock state">
+                  <option value="All">All Stock States</option>
+                  <option value="In Stock">In Stock</option>
+                  <option value="Low Stock">Low Stock</option>
+                  <option value="Out of Stock">Out of Stock</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>SKU</th>
+                    <th>PRODUCT</th>
+                    <th>CATEGORY</th>
+                    <th>WAREHOUSE</th>
+                    <th class="num">UNIT PRICE</th>
+                    <th class="num">STOCK</th>
+                    <th>STATUS</th>
+                    <th class="actions-col">ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody id="inventoryTableBody">
+                  <tr><td colspan="8" class="empty-cell">Loading inventory…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Subtab 2: Prompt Output -->
+          <div id="subtab-prompt-output" class="subtab-panel">
+            <div class="prompt-output-grid">
+              <div>
+                <div class="panel-heading">Latest Prompt Result</div>
+                <pre class="code-box" id="latestPromptJson">Run a prompt above to see the structured Prompt-to-DB response.</pre>
+              </div>
+              <div>
+                <div class="panel-heading">Recent Prompt Audit Trail</div>
+                <div id="promptHistoryList" class="history-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab 3: Live Agentic JSON -->
+          <div id="subtab-live-json" class="subtab-panel">
+            <div class="json-panel-bar">
+              <span class="muted-text">Endpoint: <code>GET /api/agent/v1/catalog</code> (machine-readable agent payload)</span>
+              <div class="json-btn-group">
+                <button type="button" class="btn btn-outline btn-sm" id="refreshLiveJsonBtn">Refresh JSON</button>
+                <button type="button" class="btn btn-outline btn-sm" id="copyLiveJsonBtn">Copy JSON</button>
+              </div>
+            </div>
+            <pre class="code-box" id="liveAgenticJsonBox">Loading live agentic JSON…</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: PROMPT DASHBOARDS ==================== -->
+      <section id="tab-dashboards" class="tab-panel">
+        <div class="card command-card">
+          <div class="command-header">
+            <div class="command-title">
+              <span class="sparkle">📊</span>
+              <h2>Prompt-Generated Sales &amp; Inventory Dashboards</h2>
+            </div>
+            <span class="rbac-chip">On-Demand Analytics</span>
+          </div>
+          <form id="dashboardPromptForm" class="prompt-input-row">
+            <div class="prompt-input-wrap">
+              <span class="prompt-icon">✦</span>
+              <input
+                type="text"
+                id="dashboardPromptInput"
+                value="Show Q4 revenue by category and warehouse stock distribution"
+                placeholder="Ask for any sales or inventory dashboard..."
+              />
+            </div>
+            <button type="submit" class="btn btn-primary">Generate Dashboard</button>
+          </form>
+          <div class="quick-prompts-row">
+            <span class="quick-label">Presets:</span>
+            <button type="button" class="quick-chip dash-preset" data-prompt="Show Q4 revenue by category and warehouse stock distribution">Q4 Category &amp; Warehouse</button>
+            <button type="button" class="quick-chip dash-preset" data-prompt="Show low stock risk dashboard">Low Stock Risk</button>
+            <button type="button" class="quick-chip dash-preset" data-prompt="Compare omnichannel sales performance across Q3 and Q4">Omnichannel Performance</button>
+          </div>
+        </div>
+
+        <div id="dashboardOutput" class="dashboard-canvas">
+          <div class="dashboard-header-bar">
+            <div>
+              <h3 id="dashTitle">Blackberrys Q4 Sales &amp; Inventory Intelligence</h3>
+              <p class="muted-text" id="dashMeta">Generated dynamically from live database records</p>
+            </div>
+          </div>
+          <div class="kpi-grid kpi-grid-4" id="dashKpis"></div>
+          <div class="charts-grid" id="dashCharts"></div>
+          <div class="dash-tables-grid">
+            <div class="card inner-card">
+              <h4>Top Revenue SKUs</h4>
+              <table class="data-table compact">
+                <thead><tr><th>SKU</th><th>Product</th><th class="num">Revenue</th><th class="num">Stock</th></tr></thead>
+                <tbody id="dashTopSkusBody"></tbody>
+              </table>
+            </div>
+            <div class="card inner-card">
+              <h4>Low &amp; Out-of-Stock Replenishment Queue</h4>
+              <table class="data-table compact">
+                <thead><tr><th>SKU</th><th>Warehouse</th><th class="num">Stock</th><th>Status</th></tr></thead>
+                <tbody id="dashLowStockBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: AGENTIC JSON & AUTH ==================== -->
+      <section id="tab-agentic" class="tab-panel">
+        <div class="two-col-grid">
+          <div class="card padded-card">
+            <h3>Agent Login &amp; Token Flow</h3>
+            <p class="muted-text">Authenticate an AI agent via <code>POST /api/agent/auth/login</code> to receive a scoped Bearer JWT and inspect RBAC permissions.</p>
+
+            <div class="preset-pills">
+              <button type="button" class="quick-chip agent-preset" data-id="agent-ops-admin" data-key="bb_agent_admin_key_2026">Admin Agent</button>
+              <button type="button" class="quick-chip agent-preset" data-id="agent-restock-bot" data-key="bb_agent_operator_key_2026">Operator Agent</button>
+              <button type="button" class="quick-chip agent-preset" data-id="agent-bi-reader" data-key="bb_agent_reader_key_2026">Reader Agent (Read-Only)</button>
+            </div>
+
+            <form id="agentAuthForm" class="stacked-form">
+              <label>
+                <span>Agent ID</span>
+                <input type="text" id="agentIdInput" value="agent-ops-admin" required />
+              </label>
+              <label>
+                <span>Agent API Key</span>
+                <input type="text" id="agentKeyInput" value="bb_agent_admin_key_2026" required />
+              </label>
+              <button type="submit" class="btn btn-primary">Authenticate Agent &amp; Issue JWT</button>
+            </form>
+
+            <div class="panel-heading" style="margin-top:16px;">Issued Agent Token &amp; Role</div>
+            <pre class="code-box small-box" id="agentAuthResultBox">Click "Authenticate Agent" to test the Agent Login endpoint.</pre>
+          </div>
+
+          <div class="card padded-card">
+            <h3>Agentic JSON Endpoints &amp; RBAC Verifier</h3>
+            <p class="muted-text">Execute live requests against the Agentic JSON layer using the authenticated Agent JWT above.</p>
+
+            <div class="endpoint-btn-grid">
+              <button type="button" class="btn btn-outline" data-agent-req="GET /.well-known/agent-catalog.json">GET Discovery Manifest</button>
+              <button type="button" class="btn btn-outline" data-agent-req="GET /api/agent/v1/catalog">GET /api/agent/v1/catalog</button>
+              <button type="button" class="btn btn-outline" data-agent-req="GET /api/agent/v1/sales">GET /api/agent/v1/sales</button>
+              <button type="button" class="btn btn-outline" data-agent-req="GET /api/agent/v1/schema">GET /api/agent/v1/schema</button>
+              <button type="button" class="btn btn-outline" data-agent-req="PATCH /api/agent/v1/inventory/BB-BLZ-042">PATCH +5 Stock (Write RBAC)</button>
+              <button type="button" class="btn btn-outline danger-border" data-agent-req="DELETE /api/agent/v1/inventory/BB-NONEXIST">DELETE SKU (Admin RBAC Test)</button>
+            </div>
+
+            <div class="panel-heading" style="margin-top:16px;">Agent API Response <span id="agentRespStatus" class="status-pill-inline"></span></div>
+            <pre class="code-box" id="agentResponseBox">Select an endpoint above to inspect clean JSON output or verify RBAC blocks.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: MCP & SETUP ==================== -->
+      <section id="tab-mcp" class="tab-panel">
+        <div class="two-col-grid">
+          <div class="card padded-card">
+            <h3>MCP Server Tool Playground (JSON-RPC 2.0)</h3>
+            <p class="muted-text">Invokes the MCP server (<code>mcp-server/server.py</code>) with Agent Auth Middleware &amp; RBAC enforcement.</p>
+
+            <div class="stacked-form">
+              <label>
+                <span>MCP Agent API Key (Auth Middleware)</span>
+                <select id="mcpAgentKeySelect">
+                  <option value="bb_agent_admin_key_2026">agent-ops-admin (agent_admin — Full MCP)</option>
+                  <option value="bb_agent_operator_key_2026">agent-restock-bot (agent_operator — No Delete)</option>
+                  <option value="bb_agent_reader_key_2026">agent-bi-reader (agent_reader — Read-Only)</option>
+                  <option value="invalid_key_test">Invalid Key (Test 401 Block)</option>
+                </select>
+              </label>
+              <label>
+                <span>MCP Tool</span>
+                <select id="mcpToolSelect">
+                  <option value="list_inventory">list_inventory (inventory:read)</option>
+                  <option value="get_product">get_product (inventory:read)</option>
+                  <option value="update_stock">update_stock (inventory:update)</option>
+                  <option value="create_product">create_product (inventory:create)</option>
+                  <option value="delete_product">delete_product (inventory:delete)</option>
+                  <option value="get_sales_summary">get_sales_summary (sales:read)</option>
+                  <option value="run_prompt_command">run_prompt_command (prompt:read)</option>
+                </select>
+              </label>
+              <label>
+                <span>Tool Arguments (JSON)</span>
+                <textarea id="mcpArgsInput" rows="4">{"low_stock_lt": 15}</textarea>
+              </label>
+              <div class="btn-row">
+                <button type="button" class="btn btn-outline" id="mcpListToolsBtn">tools/list</button>
+                <button type="button" class="btn btn-primary" id="mcpCallToolBtn">Execute tools/call</button>
+              </div>
+            </div>
+
+            <div class="panel-heading" style="margin-top:16px;">MCP JSON-RPC Response</div>
+            <pre class="code-box" id="mcpResponseBox">Click "tools/list" or "Execute tools/call" to test MCP tool execution.</pre>
+          </div>
+
+          <div class="card padded-card">
+            <h3>Phase 4 Automated Setup Prompt &amp; Dual-Site Generator</h3>
+            <p class="muted-text">Takes a Brand URL + database catalog and generates both the Base E-Commerce / Shopify setup and the Agentic JSON site.</p>
+
+            <form id="setupWorkflowForm" class="stacked-form">
+              <label>
+                <span>D2C Brand Name</span>
+                <input type="text" id="setupBrandName" value="Blackberrys" required />
+              </label>
+              <label>
+                <span>Brand Storefront URL</span>
+                <input type="url" id="setupBrandUrl" value="https://blackberrys.com" required />
+              </label>
+              <button type="submit" class="btn btn-primary">Generate Base + Agentic Site Bundles</button>
+            </form>
+
+            <div class="panel-heading" style="margin-top:16px;">Generated Dual-Site Output (Shopify + Agentic JSON)</div>
+            <pre class="code-box" id="setupOutputBox">Run the Setup Workflow to generate both base_ecommerce_site and agentic_json_site payloads.</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Banner (bottom-right, never overlaps header) -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Add / Edit SKU Modal -->
+  <div id="skuModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="skuModalTitle">Add New SKU</h3>
+        <button type="button" class="icon-close" id="closeSkuModalBtn">✕</button>
+      </div>
+      <form id="skuForm" class="stacked-form">
+        <input type="hidden" id="skuEditMode" value="create" />
+        <label>
+          <span>SKU Code</span>
+          <input type="text" id="skuField" placeholder="BB-SHT-109" required />
+        </label>
+        <label>
+          <span>Product Name</span>
+          <input type="text" id="nameField" placeholder="Egyptian Oxford Shirt — Sky Blue" required />
+        </label>
+        <div class="two-col-inline">
+          <label>
+            <span>Category</span>
+            <input type="text" id="categoryField" value="Shirts" required />
+          </label>
+          <label>
+            <span>Warehouse</span>
+            <input type="text" id="warehouseField" value="Bengaluru DC" required />
+          </label>
+        </div>
+        <div class="two-col-inline">
+          <label>
+            <span>Unit Price (₹ INR)</span>
+            <input type="number" id="priceField" value="3290" min="0" required />
+          </label>
+          <label>
+            <span>Stock Units</span>
+            <input type="number" id="stockField" value="45" min="0" required />
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="saveSkuSubmitBtn">Save SKU</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Excel / CSV Upload Modal -->
+  <div id="uploadModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Upload Excel (.xlsx) or CSV Inventory / Sales</h3>
+        <button type="button" class="icon-close" id="closeUploadModalBtn">✕</button>
+      </div>
+      <p class="muted-text">Upload an inventory catalog or sales file (<code>.xlsx</code> or <code>.csv</code>). Sample files are included in <code>sample-data/</code>.</p>
+      <form id="uploadForm" class="stacked-form">
+        <label class="file-dropzone">
+          <input type="file" id="uploadFileInput" accept=".xlsx,.csv" required />
+          <span>Select <strong>.xlsx</strong> or <strong>.csv</strong> file</span>
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Upload &amp; Sync Database</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
